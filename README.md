@@ -39,26 +39,7 @@ The amplifier is two cascaded stages:
 
 ## Signal Flow
 
-```mermaid
-flowchart LR
-    subgraph SOURCE["Source"]
-        PHONE["Phone headphone output<br/>0.87 Vpp line level at 440 Hz"]
-    end
-    subgraph STAGE1["Stage 1: TL071"]
-        BPF["Active band-pass filter<br/>6.63 Hz to 28.54 kHz<br/>gain set by the 82 kΩ feedback resistor"]
-    end
-    subgraph STAGE2["Stage 2: OPA551"]
-        BUF["Unity-gain buffer<br/>same voltage, speaker current"]
-    end
-    subgraph LOAD["Load"]
-        SPK["8 Ω speaker"]
-    end
-    PHONE -- "J1 jack socket, C2 and C6 coupling" --> BPF
-    BPF -- "3 Vpp" --> BUF
-    BUF -- "C8 output coupling, 3 Vpp" --> SPK
-    PSU["Single supply<br/>R3 and R4 bias the input to Vcc/2"] -. "powers both stages" .-> BPF
-    PSU -. "powers both stages" .-> BUF
-```
+Both stages run from a single supply. R3 and R4 hold the input at half the supply voltage. C2 and C6 pass the signal in and C8 passes it on to the speaker.
 
 Stage 1 sets the passband and the gain. Stage 2 adds no gain; it only supplies the current an 8 Ω load needs. The block diagrams in [media/block-diagrams](media/block-diagrams) show the same chain with the bias and power sections drawn in.
 
