@@ -2,7 +2,7 @@
 
 [![Release](https://img.shields.io/github/v/release/zaccesss/two-stage-audio-amplifier?label=release)](https://github.com/zaccesss/two-stage-audio-amplifier/releases/latest)
 [![Licence: CC BY-NC-ND 4.0](https://img.shields.io/badge/licence-CC%20BY--NC--ND%204.0-lightgrey.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.2.0-blue.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.3.1-blue.svg)](CHANGELOG.md)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21903757-blue.svg)](https://doi.org/10.5281/zenodo.21903757)
 [![Status](https://img.shields.io/badge/status-completed-brightgreen.svg)](CHANGELOG.md)
 
