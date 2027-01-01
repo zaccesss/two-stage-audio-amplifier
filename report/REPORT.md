@@ -317,7 +317,7 @@ The first stage is implemented using U1, a TL071CP configured as an inverting su
 
 Feedback resistor R1 (82 kΩ) is connected between output pin 6 and inverting input pin 2 of U1, with the voltage gain determined by the ratio of R1 to R2 as shown in Equation 9, giving 3.42 V/V or 10.67 dB. Capacitor C1 (68 pF) is connected in parallel with R1, with the upper cut-off frequency determined by R1 and C1 as calculated in Equation 13, giving fH = 28,542 Hz. The lower cut-off frequency is determined by R2 and C2 as calculated in Equation 11, giving fL = 6.63 Hz.
 
-Single-supply operation is achieved by biasing pin 3 of U1 to half the supply voltage via the potential divider formed by R3 and R4, each of 24 kΩ, giving approximately 4.5 V on a 9 V supply. Power supply decoupling capacitors C3 and C4 (100 nF ceramic each) are placed close to the supply pins of U1. C7 (100 nF) provides equivalent decoupling at U2. C5 (10 µF electrolytic) is a bulk decoupling capacitor at U2, suppressing lower-frequency noise and providing a local charge reservoir for the transient current demands of the OPA551PA [2].
+Single-supply operation is achieved by biasing pin 3 of U1 to half the supply voltage via the potential divider formed by R3 and R4, each of 24 kΩ, giving approximately 4.5 V on a 9 V supply. C4 (100 nF) and C5 (10 µF electrolytic) hold this half-supply point steady, since any noise on it would be amplified along with the signal. C5 handles the slower changes and C4 the faster ones. C3 (100 nF) is the decoupling capacitor across the supply pins of U1 and C7 (100 nF) does the same for U2, supplying the short bursts of current the OPA551PA needs [2].
 
 The second stage uses U2, an OPA551PA configured as a unity-gain voltage follower with its output connected directly to its inverting input. The output coupling capacitor C8 (2200 µF) is connected in series between pin 6 of U2 and the speaker output terminal LS1. This blocks the DC bias voltage from the speaker load, which would otherwise waste power and potentially damage the voice coil.
 
@@ -507,7 +507,7 @@ Possible improvements for future iterations:
 | ICs | 1 | U1 | TL071CP | JFET-input op-amp, active band-pass filter |
 | ICs | 1 | U2 | OPA551PA | High-current op-amp, unity-gain output buffer |
 | Diodes | 1 | D1 | LED (green) | Power indicator |
-| Diodes | 2 | D2, D3 | 1N4007 | Rectifier diode, reverse polarity protection |
+| Diodes | 2 | D2, D3 | 1N4007 | Rectifier diode, clamps the output of U2 to the supply rails |
 | Connectors | 1 | J1 | 3.5 mm jack | Stereo PCB jack socket, audio input |
 | Connectors | 1 | J2 | 2-way terminal block | Speaker output |
 | Mechanical | 1 | LS1 | 8 Ω speaker | Audio output load |

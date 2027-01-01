@@ -9,6 +9,10 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- The report now says what C4, C5, D2 and D3 do: the two capacitors steady the half-supply voltage and the two diodes protect the output of the OPA551
+
 ## [0.3.1] - 2026-11-14
 
 ### Changed
